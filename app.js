@@ -10,7 +10,7 @@ const NOMBRE_ESTADO = Object.fromEntries(ESTADOS.map(([k, t]) => [k, t]));
 const POR_PAGINA = 150;
 
 // ------------------------------------------------------------------ configuración
-const cfg = Object.assign({ clientId: '', ruta: 'Escritorio/Articulos (orden)', equipo: '', autoOffline: true },
+const cfg = Object.assign({ clientId: '78c5841a-72d4-4541-b72b-72f45b4760c7', ruta: 'Escritorio/Articulos (orden)', equipo: '', autoOffline: true },
   JSON.parse(localStorage.getItem('cfg') || '{}'));
 if (!cfg.equipo) cfg.equipo = 'movil-' + Math.random().toString(36).slice(2, 6);
 const guardarCfg = () => localStorage.setItem('cfg', JSON.stringify(cfg));
