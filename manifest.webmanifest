@@ -1,0 +1,25 @@
+{
+  "name": "Mi biblioteca médica",
+  "short_name": "Biblioteca",
+  "description": "Tus artículos y libros de la carpeta Articulos (orden) en OneDrive",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f7f9",
+  "theme_color": "#1f5f8b",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icono-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "./compartir",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [{ "name": "archivos", "accept": ["application/pdf", ".pdf"] }]
+    }
+  }
+}

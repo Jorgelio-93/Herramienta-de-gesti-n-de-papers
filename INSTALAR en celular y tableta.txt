@@ -1,0 +1,69 @@
+INSTALAR «MI BIBLIOTECA MÉDICA» EN EL CELULAR Y LA TABLETA (ANDROID)
+===================================================================
+
+La app se publica una sola vez en internet (gratis, con GitHub) y se conecta a tu OneDrive con tu
+cuenta Microsoft. Tus PDF NO se suben a GitHub: allí solo queda el programa; los artículos siguen
+en tu OneDrive y solo tú puedes verlos al iniciar sesión.
+
+Se hace una sola vez, en la PC (unos 15 minutos).
+
+
+PASO 1. Publicar la app (GitHub Pages)
+--------------------------------------
+1. Entra a https://github.com y crea una cuenta gratuita (si no tienes).
+   Anota tu nombre de usuario, por ejemplo: drrogan
+2. Arriba a la derecha: «+» → «New repository».
+   - Repository name:  biblioteca
+   - Marca «Public».
+   - Clic en «Create repository».
+3. En la página que aparece, clic en «uploading an existing file».
+   Arrastra TODOS los archivos de esta carpeta (_Herramienta\app-movil), excepto este .txt:
+     index.html, app.js, app.css, sw.js, manifest.webmanifest,
+     icono.svg, icono-192.png, icono-512.png, icono-mask-512.png
+   Clic en «Commit changes».
+4. En el repositorio: «Settings» → «Pages» (menú izquierdo).
+   En «Branch» elige «main» y «/ (root)» → «Save».
+   En 1 o 2 minutos tu app estará en:
+        https://TU-USUARIO.github.io/biblioteca/
+
+
+PASO 2. Registrar la app en Microsoft (para que pueda leer tu OneDrive)
+------------------------------------------------------------------------
+1. Entra a https://entra.microsoft.com con LA MISMA cuenta Microsoft de tu OneDrive.
+   (Si no te deja entrar, prueba https://portal.azure.com → «Microsoft Entra ID».)
+2. «Aplicaciones» → «Registros de aplicaciones» → «Nuevo registro».
+   - Nombre: Mi biblioteca médica
+   - Tipos de cuenta admitidos: «Cuentas en cualquier directorio organizativo y cuentas
+     Microsoft personales (por ejemplo, Skype, Xbox)».
+   - URI de redirección: plataforma «Aplicación de página única (SPA)» y escribe
+        https://TU-USUARIO.github.io/biblioteca/
+     (exactamente así, con la diagonal final).
+   - Clic en «Registrar».
+3. Copia el «Id. de aplicación (cliente)» (algo como 1a2b3c4d-....). Lo necesitarás en el paso 3.
+
+   Nota: algunas cuentas personales de Microsoft no pueden registrar apps sin una suscripción de
+   Azure. Si te aparece ese aviso, crea la cuenta gratuita de Azure que te ofrece (puede pedir una
+   tarjeta solo para verificar identidad; el registro de apps no tiene costo) o avísale a Claude.
+
+
+PASO 3. Instalar en el celular y en la tableta
+----------------------------------------------
+1. Abre Chrome y entra a  https://TU-USUARIO.github.io/biblioteca/
+2. Toca «Configuración», pega el Id. de aplicación y toca «Guardar».
+3. Toca «Entrar con mi cuenta Microsoft» y acepta los permisos (leer y escribir tus archivos).
+4. Menú ⋮ de Chrome → «Instalar app» (o «Agregar a pantalla principal»).
+   Ya tienes el ícono «Biblioteca» como cualquier app.
+5. Repite en la tableta. En Configuración puedes ponerle a cada equipo un nombre (celular, tableta).
+
+
+CÓMO SE USA
+-----------
+- Carpetas: navega Geriatría, Especialidades, Libros y Resúmenes JOYA. Toca un artículo para leerlo.
+- Botón ⋮ de cada artículo: Por leer · Leyendo · Leído · Favorito · Guardar sin conexión · Compartir.
+- Lo que marques «Por leer», «Leyendo» o ★ se descarga solo para leer sin internet.
+- Al abrir un artículo queda en «Leyendo» y la app recuerda la página.
+- Los estados se comparten con el gestor de la PC y entre celular y tableta.
+- Desde WhatsApp: abre el PDF → Compartir → «Biblioteca». Se sube a «00 Nuevos» y tu PC lo
+  organiza (a las 9:00 o al abrir el gestor de la PC).
+- Más → «Subir PDF a 00 Nuevos» para mandar PDF guardados en el celular.
+- La lista de artículos se actualiza cuando la PC organiza algo nuevo (la PC genera el índice).

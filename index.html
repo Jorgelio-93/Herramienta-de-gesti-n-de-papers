@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5f8b">
+<title>Mi biblioteca médica</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="stylesheet" href="app.css">
+<script>window.TOKEN = '__TOKEN__';</script>
+</head>
+<body>
+<!-- Pantalla de bienvenida / inicio de sesión -->
+<section id="pInicio" class="pantalla" hidden>
+  <div class="inicio">
+    <img src="icono.svg" alt="" width="84" height="84">
+    <h1>Mi biblioteca médica</h1>
+    <p>Tus artículos y libros de la carpeta <b>Articulos (orden)</b> de OneDrive, en el celular y la tableta, también sin conexión.</p>
+    <button id="btnEntrar" class="primario grande">Entrar con mi cuenta Microsoft</button>
+    <p id="msgInicio" class="sutil"></p>
+    <button id="btnConfigInicio" class="enlace">Configuración</button>
+  </div>
+</section>
+
+<!-- App principal -->
+<section id="pApp" class="pantalla" hidden>
+  <header class="barra">
+    <button id="btnAtras" class="icono" aria-label="Atrás" hidden>‹</button>
+    <h1 id="titulo">Biblioteca</h1>
+    <button id="btnBuscar" class="icono" aria-label="Buscar">⌕</button>
+  </header>
+  <div id="cajaBuscar" class="caja-buscar" hidden>
+    <input id="buscar" type="search" placeholder="Título, autor, año, carpeta…" autocomplete="off">
+  </div>
+  <div id="estadoSync" class="estado-sync" hidden></div>
+  <main id="contenido"></main>
+  <nav class="pestanas">
+    <button data-tab="carpetas" class="activa"><span>▤</span>Carpetas</button>
+    <button data-tab="por_leer"><span>◷</span>Por leer</button>
+    <button data-tab="leyendo"><span>◑</span>Leyendo</button>
+    <button data-tab="fav"><span>★</span>Favoritos</button>
+    <button data-tab="mas"><span>⋯</span>Más</button>
+  </nav>
+</section>
+
+<!-- Lector de PDF -->
+<section id="pLector" class="pantalla lector" hidden>
+  <header class="barra">
+    <button id="lCerrar" class="icono" aria-label="Cerrar">‹</button>
+    <div class="l-titulo"><b id="lTitulo"></b><span id="lPagina" class="sutil"></span></div>
+    <button id="lMenos" class="icono" aria-label="Alejar">−</button>
+    <button id="lMas" class="icono" aria-label="Acercar">+</button>
+    <button id="lOpciones" class="icono" aria-label="Opciones">⋮</button>
+  </header>
+  <div id="lPaginas" class="paginas"></div>
+  <div id="lCargando" class="cargando">Cargando…</div>
+</section>
+
+<!-- Hoja de acciones -->
+<div id="velo" class="velo" hidden></div>
+<div id="hoja" class="hoja" hidden></div>
+<div id="aviso" class="aviso" role="status" hidden></div>
+<input id="archivo" type="file" accept="application/pdf,.pdf" multiple hidden>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
